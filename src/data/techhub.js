@@ -5,14 +5,14 @@ export const techHubData = {
     subtitle: 'Ingeniería de alto rendimiento, arquitectura de sistemas e insights de liderazgo técnico.',
     pulseLabel: 'Mi actividad en GitHub',
     pulseSource: 'Datos de mi GitHub',
-    commits: { value: '2,842', label: 'COMMITS / YR' },
+    commits: { value: '2,842', label: 'commits / año' },
     languages: [
       { name: 'JavaScript', pct: 55 },
       { name: 'TypeScript', pct: 25 },
       { name: 'Python', pct: 20 }
     ],
-    stars: { value: '1.4k', label: 'Stars Earned' },
-    repos: { value: '128', label: 'Repositories' },
+    stars: { value: '1.4k', label: 'Estrellas' },
+    repos: { value: '128', label: 'Repositorios' },
     featuredReposTitle: 'Repos destacados',
     featuredRepos: [
       { name: 'introduccion-docker', desc: 'Introducción práctica a Docker y Docker Compose', url: 'https://github.com/manufosela/introduccion-docker' },
