@@ -31,6 +31,11 @@ const d = trajectoryData[language];
               <span class="timeline__scope">{item.scope}</span>
               <h3 class="timeline__title">{item.title}</h3>
               <p class="timeline__desc">{item.description}</p>
+              {item.achievements?.length > 0 && (
+                <ul class="timeline__achievements">
+                  {item.achievements.map((achievement) => <li>{achievement}</li>)}
+                </ul>
+              )}
             </div>
           </div>
         ))}
@@ -152,6 +157,32 @@ const d = trajectoryData[language];
     line-height: 1.6;
     color: var(--on-surface-variant);
     font-weight: 300;
+  }
+
+  .timeline__achievements {
+    list-style: none;
+    margin: 0.75rem 0 0;
+    padding: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+  }
+  .timeline__achievements li {
+    position: relative;
+    padding-left: 1.125rem;
+    font-family: 'Inter', sans-serif;
+    font-size: 0.875rem;
+    line-height: 1.55;
+    color: var(--on-surface);
+  }
+  .timeline__achievements li::before {
+    content: '';
+    position: absolute;
+    left: 0;
+    top: 0.6em;
+    width: 0.5rem;
+    height: 1px;
+    background-color: var(--primary-fixed-dim);
   }
 
   /* Photo aside: sin pie ni detalle, acompaña al timeline */
