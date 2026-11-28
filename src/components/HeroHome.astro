@@ -93,7 +93,18 @@ const ctaHref = `/${language}/about`;
     align-self: end;
     padding: clamp(2rem, 6vw, 4rem);
     padding-bottom: clamp(3rem, 8vh, 5rem);
-    max-width: 32rem;
+    /* Mobile/tablet: the text sits on the photo, so darken the photo behind
+       the whole text block (full width) to keep it readable */
+    padding-top: clamp(6rem, 18vh, 10rem);
+    background: linear-gradient(
+      to top,
+      var(--surface) 0%,
+      color-mix(in srgb, var(--surface) 92%, transparent) 45%,
+      color-mix(in srgb, var(--surface) 70%, transparent) 62%,
+      color-mix(in srgb, var(--surface) 38%, transparent) 78%,
+      color-mix(in srgb, var(--surface) 12%, transparent) 91%,
+      transparent 100%
+    );
   }
 
   .hero__badge {
@@ -197,6 +208,7 @@ const ctaHref = `/${language}/about`;
       align-self: center;
       padding: clamp(3rem, 5vw, 5rem);
       max-width: none;
+      background: none;
     }
   }
 
