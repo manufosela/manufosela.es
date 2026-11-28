@@ -13,7 +13,7 @@ export const contributionsData = {
     {
       title: 'Speaker',
       description:
-        'Doy charlas sobre temas de liderazgo. He hablado en eventos como Codemotion y CommitConf. Tambien doy charlas sobre desarrollo.'
+        'Doy charlas sobre temas de liderazgo. He hablado en eventos como Codemotion y CommitConf. También doy charlas sobre desarrollo.'
     },
     {
       title: 'Escritor de Artículos',

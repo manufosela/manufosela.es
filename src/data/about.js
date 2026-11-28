@@ -36,7 +36,7 @@ export const aboutData = {
         subtitle: 'Profesional',
         description: `Durante los últimos ${ultimosaños} años, he participado en muchos proyectos que han ayudado a muchos clientes y empresas a alcanzar sus objetivos.\n
 Empecé a desarrollar con 14 años, allá por el año 1985, escribiendo los programas en un cuaderno y luego iba a teclearlo a un ZX-Spectrum 48K de un amigo.\n
-Estudié B.U.P., C.O.U., FP de Electrónica Industrial y después cursé dos especialidades de Ingenieria de Telecomunicaciones, Sistemas de telecomunicación y Telemática.\n
+Estudié B.U.P., C.O.U., FP de Electrónica Industrial y después cursé dos especialidades de Ingeniería de Telecomunicaciones, Sistemas de telecomunicación y Telemática.\n
 Por azares del destino entré a trabajar en una startup, plus.es, y arranqué mi andadura como desarrollador web.\n
 He trabajado con ASP, Java, PHP, Perl, ShellScript, Javascript, desde vanilla ES1 hasta VueJS, pasando por dojo, prototype, scriptaculous, jquery, backbone, AngularJS, React, Angular 2, Polymer, Lit...\n
 Y me he pegado con sistemas Windows y Linux. Apache, Nginx. MySQL, Oracle, PostgreSQL, IBMDb2, mongoDB...\n

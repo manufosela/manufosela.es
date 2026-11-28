@@ -14,11 +14,11 @@ export const mediaData = {
       ],
       '2025': [
         {
-          title: 'Liderazgo Afectivo: Transformando organizaciones a través de conexiones humanas (Commintconf) (3/3)',
+          title: 'Liderazgo Afectivo: Transformando organizaciones a través de conexiones humanas (CommitConf) (3/3)',
           link: 'https://www.youtube.com/watch?v=lb0dHsvZyOA'
         },
         {
-          title: 'Liderazgo Afectivo: Liderar desde el afecto (Sirviendo Codigo)',
+          title: 'Liderazgo Afectivo: Liderar desde el afecto (Sirviendo Código)',
           link: 'https://www.youtube.com/watch?v=tCvEQM4drIs'
         },
         {
@@ -124,7 +124,7 @@ export const mediaData = {
           link: 'https://www.youtube.com/watch?v=lb0dHsvZyOA'
         },
         {
-          title: 'Affective Leadership: Leading with affection (Sirviendo Codigo)',
+          title: 'Affective Leadership: Leading with affection (Sirviendo Código)',
           link: 'https://www.youtube.com/watch?v=tCvEQM4drIs'
         },
         {
