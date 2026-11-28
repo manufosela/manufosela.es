@@ -1,6 +1,6 @@
 export const leadershipData = {
   es: {
-    heroBadge: 'Lanzamiento Exclusivo',
+    heroBadge: 'Ya disponible',
     heroTitle: 'Liderazgo',
     heroTitleAccent: 'Afectivo',
     heroDescription: 'Aprende a liderar con el corazón y la mente. Una guía para la nueva era de cultura organizacional.',
@@ -29,7 +29,7 @@ export const leadershipData = {
     contactButton: 'Enviar mensaje'
   },
   en: {
-    heroBadge: 'Exclusive Launch',
+    heroBadge: 'Available now',
     heroTitle: 'Affective',
     heroTitleAccent: 'Leadership',
     heroDescription: 'Learn to lead with heart and mind. A guide for the new era of organizational culture.',
