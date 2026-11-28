@@ -1,4 +1,6 @@
 ---
+import { fetchRSSArticles } from '~/utils/fetchArticles';
+
 interface Props {
   topic?: 'tech' | 'leadership' | 'all';
   limit?: number;
@@ -7,9 +9,13 @@ interface Props {
 }
 
 const { topic = 'all', limit = 0, target, lang = '' } = Astro.props;
+
+// RSS items fetched at build time. Some feeds (Substack) block browser requests
+// (CORS), so the client keeps these and only adds what it can fetch live.
+const buildRss = (await fetchRSSArticles()).map((a) => ({ ...a, order: 99 }));
 ---
 
-<script is:inline define:vars={{ topic, limit, target, lang }}>
+<script is:inline define:vars={{ topic, limit, target, lang, buildRss }}>
   (async () => {
     const RTDB = 'https://manufosela-es-default-rtdb.europe-west1.firebasedatabase.app';
     const FEEDS = [
@@ -66,7 +72,10 @@ const { topic = 'all', limit = 0, target, lang = '' } = Astro.props;
       } catch { return []; }
     };
 
-    const [rss, curated] = await Promise.all([fetchRSS(), fetchLinkedIn()]);
+    const [liveRss, curated] = await Promise.all([fetchRSS(), fetchLinkedIn()]);
+    // Live items win; build-time items fill in feeds the browser cannot read
+    const liveUrls = new Set(liveRss.map((a) => a.url));
+    const rss = [...liveRss, ...buildRss.filter((a) => !liveUrls.has(a.url))];
     // Los artículos curados en RTDB son la autoridad: si el RSS trae la misma URL, gana el curado (con su lang)
     const curatedUrls = new Set(curated.map((a) => a.url));
     let all = [...rss.filter((a) => !curatedUrls.has(a.url)), ...curated];
