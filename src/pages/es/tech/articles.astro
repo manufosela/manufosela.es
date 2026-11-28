@@ -3,14 +3,12 @@ import Layout from '~/layouts/Layout.astro';
 import ArticleCatalog from '~/components/ArticleCatalog.astro';
 import ArticlesRehydrator from '~/components/ArticlesRehydrator.astro';
 import { getAllArticles, filterByTopic } from '~/utils/fetchArticles';
-import { Site } from '~/data/config';
 
 const allArticles = await getAllArticles('es');
 const techArticles = filterByTopic(allArticles, 'tech');
-const title = `${Site.title} — Artículos Tech`;
 ---
 
-<Layout {title} active="tech">
+<Layout active="tech">
   <main>
     <ArticleCatalog title="Artículos Tech" articles={techArticles} language="es" />
     <ArticlesRehydrator topic="tech" lang="es" target="#catalog-years" />

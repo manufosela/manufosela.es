@@ -1,12 +1,10 @@
 ---
 import Layout from '~/layouts/Layout.astro';
 import TechHubPage from '~/components/TechHubPage.astro';
-import { Site } from '~/data/config';
 
-const title = `${Site.title} — Tech Hub`;
 ---
 
-<Layout {title} active="tech">
+<Layout active="tech">
   <main>
     <TechHubPage language="en" />
   </main>

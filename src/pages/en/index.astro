@@ -4,13 +4,11 @@ import HeroHome from '~/components/HeroHome.astro';
 import Dualidad from '~/components/Dualidad.astro';
 import BentoLogros from '~/components/BentoLogros.astro';
 import SocialProof from '~/components/SocialProof.astro';
-import { Site } from '~/data/config';
 
-const title = Site.title;
 const language = 'en';
 ---
 
-<Layout {title} includeSchema={true} active="home">
+<Layout includeSchema={true} active="home">
   <main>
   <HeroHome language={language} />
   <div class="home-sections">

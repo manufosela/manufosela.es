@@ -1,12 +1,10 @@
 ---
 import Layout from '~/layouts/Layout.astro';
 import LeadershipPage from '~/components/LeadershipPage.astro';
-import { Site } from '~/data/config';
 
-const title = `${Site.title} — Affective Leadership`;
 ---
 
-<Layout {title} active="leadership">
+<Layout active="leadership">
   <main>
     <LeadershipPage language="en" />
   </main>
