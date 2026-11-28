@@ -6,12 +6,12 @@ export const trajectoryData = {
     timeline: [
       {
         scope: 'Dirección Tecnológica',
-        title: 'CTO en TRIBBU',
-        description: 'Dirección tecnológica de la compañía: estrategia técnica, equipos de ingeniería y adopción de IA en el desarrollo de producto. Desde septiembre de 2026.',
+        title: 'CTO & AI Strategy en TRIBBU',
+        description: 'Dirección tecnológica de TRIBBU, startup de carpooling: estrategia técnica, equipos de ingeniería e IA. Desde septiembre de 2026.',
         achievements: [
-          'Lidero la estrategia de ingeniería y la optimización de recursos.',
-          'Defino la estrategia de IA, en ingeniería y en el resto de la empresa.',
-          'CISO de la compañía.'
+          'Dirijo un departamento de unas 30 personas (ingeniería, plataforma, QA y datos) y gestiono el presupuesto tecnológico.',
+          'Defino la estrategia de IA, tanto en ingeniería como en el resto de la compañía.',
+          'Asumo el rol de CISO: seguridad de la información y cumplimiento.'
         ],
         current: true
       },
@@ -86,12 +86,12 @@ export const trajectoryData = {
     timeline: [
       {
         scope: 'Technology Leadership',
-        title: 'CTO at TRIBBU',
-        description: 'Leading the company technology: technical strategy, engineering teams and AI adoption in product development. Since September 2026.',
+        title: 'CTO & AI Strategy at TRIBBU',
+        description: 'Technology leadership at TRIBBU, a carpooling startup: technical strategy, engineering teams and AI. Since September 2026.',
         achievements: [
-          'I lead the engineering strategy and resource optimization.',
-          'I define the AI strategy, in engineering and across the rest of the company.',
-          'Company CISO.'
+          'I lead a department of around 30 people (engineering, platform, QA and data) and manage the technology budget.',
+          'I define the AI strategy, both in engineering and across the rest of the company.',
+          'I act as CISO: information security and compliance.'
         ],
         current: true
       },
