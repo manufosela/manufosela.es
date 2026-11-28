@@ -3,6 +3,7 @@ import { ClientRouter } from 'astro:transitions';
 import BaseHead from '~/components/BaseHead.astro';
 import Header from '~/components/Header.astro';
 import BottomNavBar from '~/components/BottomNavBar.astro';
+import SiteFooter from '~/components/SiteFooter.astro';
 import { seo } from '~/data/seo';
 import '~/styles/layout.css';
 import '~/styles/fonts.css';
@@ -59,6 +60,7 @@ if (!meta) {
   <body>
     <Header active={active} language={lang} />
     <slot />
+    <SiteFooter language={lang} />
     <BottomNavBar active={active} language={lang} />
   </body>
 </html>
@@ -72,12 +74,5 @@ if (!meta) {
 
   main {
     flex: 1;
-  }
-
-  /* Reserve space so BottomNavBar does not cover the last block on mobile */
-  @media (max-width: 767px) {
-    body {
-      padding-bottom: calc(6.5rem + env(safe-area-inset-bottom, 0));
-    }
   }
 </style>

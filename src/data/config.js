@@ -3,7 +3,17 @@ export const Site = {
 };
 
 export const Footer = {
-  name: 'Mánu Fosela'
+  name: 'Mánu Fosela',
+  es: { role: 'CTO en TRIBBU', book: 'Libro: Liderazgo Afectivo', bookHref: '/es/leadership', linksLabel: 'Redes y proyectos' },
+  en: { role: 'CTO at TRIBBU', book: 'Book: Affective Leadership', bookHref: '/en/leadership', linksLabel: 'Networks and projects' },
+  links: [
+    { name: 'LinkedIn', url: 'https://www.linkedin.com/in/manufosela/' },
+    { name: 'X', url: 'https://x.com/manufosela' },
+    { name: 'Bluesky', url: 'https://bsky.app/profile/manufosela.es' },
+    { name: 'GitHub', url: 'https://github.com/manufosela' },
+    { name: 'Substack', url: 'https://manufosela.substack.com' },
+    { name: 'theunread.com', url: 'https://theunread.com' }
+  ]
 };
 
 export const Navigation = {
