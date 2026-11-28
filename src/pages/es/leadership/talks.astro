@@ -1,14 +1,12 @@
 ---
 import Layout from '~/layouts/Layout.astro';
 import { mediaData } from '~/data/media';
-import { Site } from '~/data/config';
 
-const title = `${Site.title} — Charlas de liderazgo`;
 const media = mediaData.es;
 const sections = Object.entries(media);
 ---
 
-<Layout {title} active="leadership">
+<Layout active="leadership">
   <main class="talks-catalog">
     <h1 class="talks-catalog__title">Charlas y entrevistas</h1>
 
