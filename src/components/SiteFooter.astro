@@ -1,5 +1,5 @@
 ---
-import { Footer } from '~/data/config';
+import { Footer, Role } from '~/data/config';
 
 interface Props {
   language: 'es' | 'en';
@@ -16,7 +16,7 @@ const year = new Date().getFullYear();
       <a href={`/${language}/`} class="site-footer__name">
         M<span class="site-footer__accent-mark">á</span>nu Fosela
       </a>
-      <p class="site-footer__role">{copy.role}</p>
+      <p class="site-footer__role">{Role[language]}</p>
       <a href={copy.bookHref} class="site-footer__book">{copy.book}</a>
     </div>
 

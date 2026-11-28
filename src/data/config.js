@@ -2,10 +2,16 @@ export const Site = {
   url: 'https://manufosela.es'
 };
 
+// Current role, shown in the home hero, the About hero and the footer
+export const Role = {
+  es: 'CTO en TRIBBU',
+  en: 'CTO at TRIBBU'
+};
+
 export const Footer = {
   name: 'Mánu Fosela',
-  es: { role: 'CTO en TRIBBU', book: 'Libro: Liderazgo Afectivo', bookHref: '/es/leadership', linksLabel: 'Redes y proyectos' },
-  en: { role: 'CTO at TRIBBU', book: 'Book: Affective Leadership', bookHref: '/en/leadership', linksLabel: 'Networks and projects' },
+  es: { book: 'Libro: Liderazgo Afectivo', bookHref: '/es/leadership', linksLabel: 'Redes y proyectos' },
+  en: { book: 'Book: Affective Leadership', bookHref: '/en/leadership', linksLabel: 'Networks and projects' },
   links: [
     { name: 'LinkedIn', url: 'https://www.linkedin.com/in/manufosela/' },
     { name: 'X', url: 'https://x.com/manufosela' },

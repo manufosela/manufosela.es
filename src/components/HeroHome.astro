@@ -1,5 +1,6 @@
 ---
 import { ManuFosela, indexDesc } from '~/data/index';
+import { Role } from '~/data/config';
 
 interface Props {
   language: 'es' | 'en';
@@ -11,7 +12,7 @@ const person = ManuFosela[language];
 const altText = indexDesc[language];
 
 const badge = 'Engineer · Builder · Author';
-const role = language === 'es' ? 'CTO en TRIBBU' : 'CTO at TRIBBU';
+const role = Role[language];
 const tagline = language === 'es'
   ? 'Equipos de alto rendimiento a través de ingeniería centrada en personas.'
   : 'Building high-performance teams through people-centric engineering.';
