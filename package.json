@@ -32,6 +32,7 @@
     "dev": "astro dev",
     "start": "astro dev",
     "build": "astro build",
+    "test": "node --test \"src/**/*.test.js\"",
     "preview": "npx astro preview",
     "deploy": "firebase deploy --only=hosting",
     "format:check": "prettier --check 'src/**/*.astro'",
