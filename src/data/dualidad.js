@@ -9,8 +9,20 @@ export const dualidad = {
     },
     tech: {
       label: 'Otra cara',
-      heading: 'Ingeniería de Sistemas',
-      quote: 'El mejor código es el que no hace falta escribir. El mejor equipo es el que puede evolucionarlo sin miedo, porque hay confianza.'
+      quotesLabel: 'Mi idea de ingeniería, año a año',
+      // One quote per year; the carousel sorts them, newest first
+      quotes: [
+        {
+          year: 2026,
+          heading: 'Ingeniería con IA',
+          quote: 'El mejor código es el que no hace falta leer, porque el sistema garantiza que es correcto. Las personas decidimos qué se construye y respondemos del resultado.'
+        },
+        {
+          year: 2025,
+          heading: 'Ingeniería de Sistemas',
+          quote: 'El mejor código es el que no hace falta escribir. El mejor equipo es el que puede evolucionarlo sin miedo, porque hay confianza.'
+        }
+      ]
     }
   },
   en: {
@@ -23,8 +35,19 @@ export const dualidad = {
     },
     tech: {
       label: 'Other side',
-      heading: 'Systems Engineering',
-      quote: 'The best code is the code you don\'t need to write. The best team is the one that can evolve it without fear, because there is trust.'
+      quotesLabel: 'My view of engineering, year by year',
+      quotes: [
+        {
+          year: 2026,
+          heading: 'Engineering with AI',
+          quote: 'The best code is the code you don\'t need to read, because the system guarantees it is correct. People decide what gets built and answer for the result.'
+        },
+        {
+          year: 2025,
+          heading: 'Systems Engineering',
+          quote: 'The best code is the code you don\'t need to write. The best team is the one that can evolve it without fear, because there is trust.'
+        }
+      ]
     }
   }
 };

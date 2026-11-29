@@ -7,6 +7,7 @@ interface Props {
 
 const { language } = Astro.props;
 const d = dualidad[language];
+const techQuotes = d.tech.quotes.toSorted((a, b) => b.year - a.year);
 ---
 
 <section class="dualidad" aria-label={d.title}>
@@ -68,8 +69,27 @@ const d = dualidad[language];
         </svg>
         <span class="u-label u-label--accent">{d.tech.label}</span>
       </div>
-      <h3 class="dualidad__heading">{d.tech.heading}</h3>
-      <p class="dualidad__quote">&ldquo;{d.tech.quote}&rdquo;</p>
+      <div class="quotes" role="region" aria-roledescription="carousel" aria-label={d.tech.quotesLabel}>
+        <div class="quotes__track" tabindex="0">
+          {techQuotes.map((q) => (
+            <figure class="quotes__slide" id={`quote-${language}-${q.year}`} role="group" aria-roledescription="slide" aria-label={String(q.year)}>
+              <h3 class="dualidad__heading">{q.heading}</h3>
+              <p class="dualidad__quote">&ldquo;{q.quote}&rdquo;</p>
+            </figure>
+          ))}
+        </div>
+        <div class="quotes__years">
+          {techQuotes.map((q, i) => (
+            <button
+              type="button"
+              class="quotes__year"
+              aria-controls={`quote-${language}-${q.year}`}
+              aria-current={String(i === 0)}
+              data-index={i}
+            >{q.year}</button>
+          ))}
+        </div>
+      </div>
     </div>
   </div>
 </section>
@@ -180,8 +200,55 @@ const d = dualidad[language];
     max-width: 38rem;
   }
 
+  /* Yearly quotes carousel: native scroll-snap, so it swipes on touch */
+  .quotes__track {
+    display: flex;
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    scroll-behavior: smooth;
+    overscroll-behavior-x: contain;
+    scrollbar-width: none;
+  }
+  .quotes__track::-webkit-scrollbar { display: none; }
+  .quotes__track:focus-visible {
+    outline: 2px solid var(--primary-fixed-dim);
+    outline-offset: 4px;
+    border-radius: 0.25rem;
+  }
+  .quotes__slide {
+    flex: 0 0 100%;
+    min-width: 0;
+    margin: 0;
+    scroll-snap-align: start;
+  }
+  .quotes__years {
+    display: flex;
+    gap: 0.5rem;
+    margin-top: 1.5rem;
+  }
+  .quotes__year {
+    font-family: 'Inter', sans-serif;
+    font-size: 0.75rem;
+    font-weight: 600;
+    letter-spacing: 0.06em;
+    padding: 0.375rem 0.875rem;
+    border: 1px solid color-mix(in srgb, var(--outline-variant) 40%, transparent);
+    border-radius: 2rem;
+    background: transparent;
+    color: var(--on-surface-variant);
+    cursor: pointer;
+    transition: color 200ms var(--ease-3), background-color 200ms var(--ease-3);
+  }
+  .quotes__year[aria-current='true'] {
+    background-color: var(--primary-fixed-dim);
+    border-color: var(--primary-fixed-dim);
+    color: var(--on-primary);
+  }
+
   @media (prefers-reduced-motion: reduce) {
-    .dualidad__tab { transition: none; }
+    .dualidad__tab,
+    .quotes__year { transition: none; }
+    .quotes__track { scroll-behavior: auto; }
   }
 </style>
 
@@ -203,4 +270,23 @@ const d = dualidad[language];
       p.hidden = !show;
     });
   });
+
+  // Yearly quotes carousel: year buttons scroll the track, scrolling marks the year
+  const markYear = (track: HTMLElement) => {
+    const index = Math.round(track.scrollLeft / track.clientWidth);
+    track.closest('.quotes')?.querySelectorAll('.quotes__year').forEach((button, i) => {
+      button.setAttribute('aria-current', String(i === index));
+    });
+  };
+
+  document.addEventListener('click', (e) => {
+    const year = (e.target as HTMLElement).closest<HTMLButtonElement>('.quotes__year');
+    const track = year?.closest('.quotes')?.querySelector<HTMLElement>('.quotes__track');
+    if (!year || !track) return;
+    track.scrollTo({ left: Number(year.dataset.index) * track.clientWidth });
+  });
+
+  document.addEventListener('scroll', (e) => {
+    if (e.target instanceof HTMLElement && e.target.classList.contains('quotes__track')) markYear(e.target);
+  }, { capture: true, passive: true });
 </script>
