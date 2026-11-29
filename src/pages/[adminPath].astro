@@ -1,6 +1,12 @@
 ---
 import '~/styles/layout.css';
 import '~/styles/utilities.css';
+
+// Admin lives at a non-obvious path. Astro skips files whose name starts with
+// an underscore, so the path comes from getStaticPaths instead of the file name.
+export function getStaticPaths() {
+  return [{ params: { adminPath: '__admin' } }];
+}
 ---
 
 <html lang="es">
@@ -29,7 +35,7 @@ import '~/styles/utilities.css';
     </div>
 
     <div id="denied-screen" class="admin__center" hidden>
-      <p>Acceso denegado. Solo mjfosela@gmail.com puede acceder.</p>
+      <p>Acceso denegado. Esta cuenta no tiene permiso de administración.</p>
       <button id="btn-logout-denied" class="admin__btn admin__btn--ghost">Cerrar sesión</button>
     </div>
 
@@ -119,7 +125,8 @@ import '~/styles/utilities.css';
     import { getDatabase, ref, push, set, remove, onValue } from 'https://www.gstatic.com/firebasejs/11.6.0/firebase-database.js';
     import { getStorage, ref as sRef, uploadBytesResumable, getDownloadURL, deleteObject } from 'https://www.gstatic.com/firebasejs/11.6.0/firebase-storage.js';
 
-    const ALLOWED_EMAIL = 'mjfosela@gmail.com';
+    // Firebase Auth UID of the only admin account (not personal data, unlike the email)
+    const ADMIN_UID = 'my9R0G85C3hG1lPoozEEiSpA0f33';
     const app = initializeApp({
       apiKey: "AIzaSyDAZ_lBJ3tgHzAhlDPJ5N3Qm7Glppu1CBo",
       authDomain: "manufosela-es.firebaseapp.com",
@@ -149,7 +156,7 @@ import '~/styles/utilities.css';
     // Auth
     onAuthStateChanged(auth, (user) => {
       if (!user) { showScreen('login'); authArea.innerHTML = ''; return; }
-      if (user.email !== ALLOWED_EMAIL) { showScreen('denied'); return; }
+      if (user.uid !== ADMIN_UID) { showScreen('denied'); return; }
       showScreen('admin');
       authArea.innerHTML = `<span style="color:var(--on-surface-variant);font-size:0.75rem">${user.email}</span> <button id="btn-logout" style="background:none;border:0;color:var(--primary-fixed-dim);cursor:pointer;font-size:0.75rem">Salir</button>`;
       $('btn-logout').addEventListener('click', () => signOut(auth));
