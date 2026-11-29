@@ -1,6 +1,22 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { parseRSS, curatedToArticle, mergeArticles, filterByTopic, groupByYear, escapeHtml } from './articles.js';
+import { articleLang, parseRSS, curatedToArticle, mergeArticles, filterByTopic, groupByYear, escapeHtml } from './articles.js';
+
+test('articleLang: an explicit lang wins', () => {
+  assert.equal(articleLang({ lang: 'en', source: 'linkedin', title: 'El liderazgo' }), 'en');
+});
+
+test('articleLang: LinkedIn and Substack are Spanish', () => {
+  assert.equal(articleLang({ source: 'linkedin', title: 'Developer FullStack' }), 'es');
+  assert.equal(articleLang({ source: 'substack', title: 'Over-thinking' }), 'es');
+});
+
+test('articleLang: dev.to decides by the title', () => {
+  assert.equal(articleLang({ source: 'devto', title: 'Over-Architecting in Web Design' }), 'en');
+  assert.equal(articleLang({ source: 'devto', title: 'Desarrollo Web y Web Components' }), 'es');
+  assert.equal(articleLang({ source: 'devto', title: 'Javascript Proxy: algunos usos prácticos' }), 'es');
+  assert.equal(articleLang({ source: 'devto', title: "The Hardest Part Isn't AI. It's Us" }), 'en');
+});
 
 test('parseRSS reads CDATA and plain titles', () => {
   const xml = `<item><title><![CDATA[Uno]]></title><link>https://a/1</link><pubDate>Mon, 06 Apr 2025 10:00:00 GMT</pubDate></item>
@@ -18,7 +34,7 @@ test('curatedToArticle derives the source from the URL', () => {
   assert.equal(curatedToArticle({ title: 't', url: 'https://linkedin.com/x' }).source, 'linkedin');
 });
 
-test('mergeArticles: curated wins on the same URL and sorts by date', () => {
+test('mergeArticles: curated wins on the same URL, tags every language, sorts by date', () => {
   const rss = [
     { title: 'RSS dup', url: 'u1', date: '2025-01-01', source: 'devto', topic: 'tech' },
     { title: 'Older', url: 'u2', date: '2024-01-01', source: 'substack', topic: 'leadership' }
@@ -29,7 +45,7 @@ test('mergeArticles: curated wins on the same URL and sorts by date', () => {
   ];
   const merged = mergeArticles(rss, curated);
   assert.deepEqual(merged.map((a) => a.title), ['Nuevo', 'Curated', 'Older']);
-  assert.equal(merged[1].lang, 'en');
+  assert.deepEqual(merged.map((a) => a.lang), ['es', 'en', 'es']);
 });
 
 test('filterByTopic: "all" keeps everything', () => {

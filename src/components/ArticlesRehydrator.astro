@@ -5,10 +5,9 @@ interface Props {
   topic?: 'tech' | 'leadership' | 'all';
   limit?: number;
   target: string;
-  lang?: 'es' | 'en';
 }
 
-const { topic = 'all', limit = 0, target, lang = '' } = Astro.props;
+const { topic = 'all', limit = 0, target } = Astro.props;
 
 // RSS items fetched at build time. Some feeds (Substack) block browser requests
 // (CORS), so the client keeps these and only adds what it can fetch live.
@@ -21,7 +20,6 @@ const buildRss = await fetchRSSArticles();
   data-topic={topic}
   data-limit={limit}
   data-target={target}
-  data-lang={lang}
   data-build-rss={JSON.stringify(buildRss)}
 ></div>
 
@@ -55,23 +53,25 @@ const buildRss = await fetchRSSArticles();
     }
   };
 
+  const meta = (a) => `${SOURCE_LABELS[a.source] ?? a.source} · ${a.lang.toUpperCase()}`;
+
   const feedCard = (a) => `
     <a href="${escapeHtml(a.url)}" class="article-card" target="_blank" rel="noopener noreferrer">
-      <span class="article-card__title">${escapeHtml(a.title)}</span>
+      <span class="article-card__title" lang="${a.lang}">${escapeHtml(a.title)}</span>
       <svg class="article-card__arrow" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
     </a>`;
 
   const catalogItem = (a) => `
     <a href="${escapeHtml(a.url)}" class="catalog__item" target="_blank" rel="noopener noreferrer">
       <div class="catalog__item-text">
-        <span class="catalog__item-title">${escapeHtml(a.title)}</span>
-        <span class="catalog__item-source">${SOURCE_LABELS[a.source] ?? a.source}</span>
+        <span class="catalog__item-title" lang="${a.lang}">${escapeHtml(a.title)}</span>
+        <span class="catalog__item-source">${meta(a)}</span>
       </div>
       <svg class="catalog__arrow" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M7 17 17 7M17 7H7M17 7v10"/></svg>
     </a>`;
 
   async function rehydrate(config: HTMLElement) {
-    const { topic = 'all', limit, target, lang, buildRss } = config.dataset;
+    const { topic = 'all', limit, target, buildRss } = config.dataset;
     const container = target ? document.querySelector(target) : null;
     if (!container) return;
 
@@ -81,7 +81,6 @@ const buildRss = await fetchRSSArticles();
     const rss = [...liveRss, ...JSON.parse(buildRss ?? '[]').filter((a) => !liveUrls.has(a.url))];
 
     let all = filterByTopic(mergeArticles(rss, curated), topic);
-    if (lang) all = all.filter((a) => !a.lang || a.lang === lang);
     if (Number(limit) > 0) all = all.slice(0, Number(limit));
     if (all.length === 0) return;
 

@@ -14,6 +14,10 @@ export const seo = {
       title: 'Liderazgo Afectivo · Mánu Fosela',
       description: 'Liderazgo Afectivo: el libro, charlas y artículos sobre liderar equipos desde la confianza, el afecto y la coherencia.'
     },
+    articles: {
+      title: 'Artículos · Mánu Fosela',
+      description: 'Todos los artículos de Mánu Fosela sobre liderazgo, ingeniería e IA, en español e inglés.'
+    },
     'leadership/articles': {
       title: 'Artículos de liderazgo · Mánu Fosela',
       description: 'Artículos de Mánu Fosela sobre liderazgo, cultura de equipos y dirección de ingeniería.'
@@ -55,6 +59,10 @@ export const seo = {
     leadership: {
       title: 'Affective Leadership · Mánu Fosela',
       description: 'Affective Leadership: the book, talks and articles on leading teams through trust, care and coherence.'
+    },
+    articles: {
+      title: 'Articles · Mánu Fosela',
+      description: 'Every article by Mánu Fosela on leadership, engineering and AI, in Spanish and English.'
     },
     'leadership/articles': {
       title: 'Leadership articles · Mánu Fosela',

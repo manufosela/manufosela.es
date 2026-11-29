@@ -29,9 +29,8 @@ export async function fetchFirebaseArticles() {
   }
 }
 
-export async function getAllArticles(lang) {
+/** Every article, in every language, each tagged with the language it was published in. */
+export async function getAllArticles() {
   const [rss, curated] = await Promise.all([fetchRSSArticles(), fetchFirebaseArticles()]);
-  const all = mergeArticles(rss, curated);
-  if (!lang) return all;
-  return all.filter((a) => !a.lang || a.lang === lang);
+  return mergeArticles(rss, curated);
 }

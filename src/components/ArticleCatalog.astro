@@ -1,10 +1,13 @@
 ---
+import { SOURCE_LABELS, groupByYear } from '~/utils/articles.js';
+
 interface Article {
   title: string;
   url: string;
   date: string;
   source: string;
   topic: string;
+  lang: string;
 }
 
 interface Props {
@@ -15,30 +18,22 @@ interface Props {
 
 const { title, articles, language } = Astro.props;
 
-const sourceLabels = { substack: 'Substack', devto: 'dev.to', linkedin: 'LinkedIn' };
-
-const grouped = {};
-for (const a of articles) {
-  const year = new Date(a.date).getFullYear().toString();
-  if (!grouped[year]) grouped[year] = [];
-  grouped[year].push(a);
-}
-const years = Object.keys(grouped).sort((a, b) => Number(b) - Number(a));
+const years = groupByYear(articles);
 ---
 
 <div class="catalog">
   <h1 class="catalog__title">{title}</h1>
   <div id="catalog-years">
 
-  {years.map((year) => (
+  {years.map(([year, yearArticles]) => (
     <section class="catalog__year">
       <h2 class="catalog__year-label">{year}</h2>
       <div class="catalog__list">
-        {grouped[year].map((article) => (
+        {yearArticles.map((article) => (
           <a href={article.url} class="catalog__item" target="_blank" rel="noopener noreferrer">
             <div class="catalog__item-text">
-              <span class="catalog__item-title">{article.title}</span>
-              <span class="catalog__item-source">{sourceLabels[article.source] || article.source}</span>
+              <span class="catalog__item-title" lang={article.lang}>{article.title}</span>
+              <span class="catalog__item-source">{SOURCE_LABELS[article.source] ?? article.source} · {article.lang.toUpperCase()}</span>
             </div>
             <svg class="catalog__arrow" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M7 17 17 7M17 7H7M17 7v10"/></svg>
           </a>
