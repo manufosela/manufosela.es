@@ -3,12 +3,12 @@
     "articles": {
       "linkedin": {
         ".read": true,
-        ".write": "auth !== null && auth.token.email === 'mjfosela@gmail.com'"
+        ".write": "auth !== null && auth.uid === 'my9R0G85C3hG1lPoozEEiSpA0f33'"
       }
     },
     "photos": {
       ".read": true,
-      ".write": "auth !== null && auth.token.email === 'mjfosela@gmail.com'"
+      ".write": "auth !== null && auth.uid === 'my9R0G85C3hG1lPoozEEiSpA0f33'"
     }
   }
 }

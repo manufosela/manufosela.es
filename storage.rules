@@ -4,7 +4,7 @@ service firebase.storage {
   match /b/{bucket}/o {
     match /photos/{allPaths=**} {
       allow read: if true;
-      allow write: if request.auth != null && request.auth.token.email == 'mjfosela@gmail.com';
+      allow write: if request.auth != null && request.auth.uid == 'my9R0G85C3hG1lPoozEEiSpA0f33';
     }
     match /{allPaths=**} {
       allow read, write: if false;
