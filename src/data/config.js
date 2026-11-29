@@ -18,7 +18,7 @@ export const Footer = {
     { name: 'Bluesky', url: 'https://bsky.app/profile/manufosela.es' },
     { name: 'GitHub', url: 'https://github.com/manufosela' },
     { name: 'Substack', url: 'https://manufosela.substack.com' },
-    { name: 'theunread.com', url: 'https://theunread.com' }
+    { name: 'theunread.dev', url: 'https://theunread.dev' }
   ]
 };
 

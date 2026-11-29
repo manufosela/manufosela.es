@@ -18,9 +18,9 @@ export const bentoItems = {
     {
       id: 'ai',
       icon: 'bolt',
-      value: 'theunread.com',
+      value: 'theunread.dev',
       label: 'IA con criterio',
-      href: 'https://theunread.com',
+      href: 'https://theunread.dev/es/',
       wide: false
     }
   ],
@@ -43,9 +43,9 @@ export const bentoItems = {
     {
       id: 'ai',
       icon: 'bolt',
-      value: 'theunread.com',
+      value: 'theunread.dev',
       label: 'AI with judgment',
-      href: 'https://theunread.com',
+      href: 'https://theunread.dev',
       wide: false
     }
   ]
