@@ -18,6 +18,10 @@ const tagline = language === 'es'
   : 'Building high-performance teams through people-centric engineering.';
 const ctaText = language === 'es' ? 'Conocer más' : 'Learn more';
 const ctaHref = `/${language}/about`;
+// Secondary links so articles and talks are reachable from the hero
+const moreLinks = language === 'es'
+  ? { label: 'Contenido', items: [{ text: 'Artículos', href: '/es/articles' }, { text: 'Charlas', href: '/es/leadership/talks' }] }
+  : { label: 'Content', items: [{ text: 'Articles', href: '/en/articles' }, { text: 'Talks', href: '/en/leadership/talks' }] };
 ---
 
 <section class="hero" aria-label={badge}>
@@ -50,6 +54,9 @@ const ctaHref = `/${language}/about`;
       {ctaText}
       <span class="hero__cta-line" aria-hidden="true"></span>
     </a>
+    <nav class="hero__more" aria-label={moreLinks.label}>
+      {moreLinks.items.map((link) => <a href={link.href}>{link.text}</a>)}
+    </nav>
   </div>
 </section>
 
@@ -180,6 +187,25 @@ const ctaHref = `/${language}/about`;
     width: 100%;
   }
 
+  .hero__more {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem 1.5rem;
+    margin-top: 1.5rem;
+  }
+  .hero__more a {
+    font-family: 'Inter', sans-serif;
+    font-size: 0.875rem;
+    color: var(--on-surface-variant);
+    text-decoration: underline;
+    text-decoration-color: color-mix(in srgb, var(--primary-fixed-dim) 60%, transparent);
+    text-underline-offset: 4px;
+    transition: color 240ms var(--ease-3);
+  }
+  .hero__more a:hover {
+    color: var(--primary-fixed-dim);
+  }
+
   @media (min-width: 1024px) {
     .hero {
       grid-template-columns: 55fr 45fr;
@@ -215,7 +241,8 @@ const ctaHref = `/${language}/about`;
 
   @media (prefers-reduced-motion: reduce) {
     .hero__cta,
-    .hero__cta-line {
+    .hero__cta-line,
+    .hero__more a {
       transition: none;
     }
   }
