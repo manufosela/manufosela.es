@@ -9,15 +9,17 @@ export const RSS_FEEDS = [
 export const CURATED_URL =
   'https://manufosela-es-default-rtdb.europe-west1.firebasedatabase.app/articles/linkedin.json';
 
+export const SOURCE_LABELS = { substack: 'Substack', devto: 'dev.to', linkedin: 'LinkedIn' };
+
 export function parseRSS(xml, source, topic) {
   const items = [];
   const itemRegex = /<item>([\s\S]*?)<\/item>/g;
   let match;
   while ((match = itemRegex.exec(xml)) !== null) {
     const block = match[1];
-    const title = block.match(/<title><!\[CDATA\[(.*?)\]\]>|<title>(.*?)<\/title>/);
-    const link = block.match(/<link>(.*?)<\/link>/);
-    const pubDate = block.match(/<pubDate>(.*?)<\/pubDate>/);
+    const title = /<title><!\[CDATA\[(.*?)\]\]>|<title>(.*?)<\/title>/.exec(block);
+    const link = /<link>(.*?)<\/link>/.exec(block);
+    const pubDate = /<pubDate>(.*?)<\/pubDate>/.exec(block);
     if (title && link) {
       items.push({
         title: (title[1] || title[2] || '').trim(),
@@ -62,3 +64,6 @@ export function groupByYear(articles) {
   const groups = Object.groupBy(articles, (a) => new Date(a.date).getFullYear().toString());
   return Object.entries(groups).toSorted(([a], [b]) => Number(b) - Number(a));
 }
+
+export const escapeHtml = (text) =>
+  String(text).replaceAll(/[&<>"']/g,(c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]);

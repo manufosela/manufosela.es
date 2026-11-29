@@ -1,6 +1,6 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { parseRSS, curatedToArticle, mergeArticles, filterByTopic, groupByYear } from './articles.js';
+import { parseRSS, curatedToArticle, mergeArticles, filterByTopic, groupByYear, escapeHtml } from './articles.js';
 
 test('parseRSS reads CDATA and plain titles', () => {
   const xml = `<item><title><![CDATA[Uno]]></title><link>https://a/1</link><pubDate>Mon, 06 Apr 2025 10:00:00 GMT</pubDate></item>
@@ -41,4 +41,8 @@ test('filterByTopic: "all" keeps everything', () => {
 test('groupByYear: newest year first', () => {
   const groups = groupByYear([{ date: '2024-05-01' }, { date: '2026-01-01' }, { date: '2024-01-01' }]);
   assert.deepEqual(groups.map(([year, items]) => [year, items.length]), [['2026', 1], ['2024', 2]]);
+});
+
+test('escapeHtml escapes markup', () => {
+  assert.equal(escapeHtml('<b>"A" & \'B\'</b>'), '&lt;b&gt;&quot;A&quot; &amp; &#39;B&#39;&lt;/b&gt;');
 });
