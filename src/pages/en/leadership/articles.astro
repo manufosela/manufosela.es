@@ -4,13 +4,13 @@ import ArticleCatalog from '~/components/ArticleCatalog.astro';
 import ArticlesRehydrator from '~/components/ArticlesRehydrator.astro';
 import { getAllArticles, filterByTopic } from '~/utils/fetchArticles';
 
-const allArticles = await getAllArticles('en');
+const allArticles = await getAllArticles();
 const leadershipArticles = filterByTopic(allArticles, 'leadership');
 ---
 
 <Layout active="leadership">
   <main>
     <ArticleCatalog title="Leadership Articles" articles={leadershipArticles} language="en" />
-    <ArticlesRehydrator topic="leadership" lang="en" target="#catalog-years" />
+    <ArticlesRehydrator topic="leadership" target="#catalog-years" />
   </main>
 </Layout>

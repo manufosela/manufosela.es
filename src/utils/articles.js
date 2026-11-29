@@ -11,6 +11,18 @@ export const CURATED_URL =
 
 export const SOURCE_LABELS = { substack: 'Substack', devto: 'dev.to', linkedin: 'LinkedIn' };
 
+const SPANISH_TITLE = /[áéíóúñ¿¡]|\b(el|la|los|las|de|del|y|en|que|un|una|mi|por|para|con|se|es)\b/i;
+
+/**
+ * Language an article was published in. An explicit `lang` wins; LinkedIn and
+ * Substack posts are written in Spanish; dev.to mixes both, so the title decides.
+ */
+export const articleLang = (article) => {
+  if (article.lang) return article.lang;
+  if (article.source !== 'devto') return 'es';
+  return SPANISH_TITLE.test(article.title) ? 'es' : 'en';
+};
+
 export function parseRSS(xml, source, topic) {
   const items = [];
   const itemRegex = /<item>([\s\S]*?)<\/item>/g;
@@ -45,11 +57,12 @@ export const curatedToArticle = (item) => ({
 
 /**
  * Curated items (RTDB) are the authority: when an RSS item has the same URL,
- * the curated one wins (with its lang).
+ * the curated one wins. Every article gets its publication language.
  */
 export function mergeArticles(rss, curated) {
   const curatedUrls = new Set(curated.map((a) => a.url));
   return [...rss.filter((a) => !curatedUrls.has(a.url)), ...curated]
+    .map((a) => ({ ...a, lang: articleLang(a) }))
     .toSorted(
       (a, b) => (a.order ?? 99) - (b.order ?? 99) || new Date(b.date).getTime() - new Date(a.date).getTime()
     );

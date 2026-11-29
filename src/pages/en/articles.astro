@@ -1,0 +1,15 @@
+---
+import Layout from '~/layouts/Layout.astro';
+import ArticleCatalog from '~/components/ArticleCatalog.astro';
+import ArticlesRehydrator from '~/components/ArticlesRehydrator.astro';
+import { getAllArticles } from '~/utils/fetchArticles';
+
+const allArticles = await getAllArticles();
+---
+
+<Layout active="none">
+  <main>
+    <ArticleCatalog title="Articles" articles={allArticles} language="en" />
+    <ArticlesRehydrator topic="all" target="#catalog-years" />
+  </main>
+</Layout>
